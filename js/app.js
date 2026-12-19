@@ -40,7 +40,7 @@
     $("#marquee").innerHTML = row + row;
 
     // featured
-    const featured = PROJECTS.filter((p) => p.featured);
+    const featured = (window.FEATURED || []).map((slug) => PROJECTS.find((p) => p.slug === slug)).filter(Boolean);
     $("#featured-grid").innerHTML = featured
       .map(
         (p, i) => `
@@ -82,7 +82,7 @@
 
     const stats = [
       [PROJECTS.length, "projects in this portfolio"],
-      ["5×", "teaching assistant"],
+      ["4", "ongoing research"],
       ["9", "programming languages"],
       ["5", "spoken languages"],
     ];
@@ -223,7 +223,7 @@
         <div><dt>Year</dt><dd>${esc(p.year)}</dd></div>
         <div><dt>Context</dt><dd>${esc(p.context)}</dd></div>
         <div><dt>Status</dt><dd>${esc(p.status)}</dd></div>
-        <div><dt>Source</dt><dd>${p.source === "github" ? "Public on GitHub" : "From CV · code not public"}</dd></div>
+        <div><dt>Source</dt><dd>${{ github: "Public on GitHub", team: "Team repository, private", private: "Private project, code not public" }[p.source] || "From CV · code not public"}</dd></div>
         <div class="p-meta-wide"><dt>Built with</dt><dd><ul class="pills">${p.stack.map((s) => `<li>${esc(s)}</li>`).join("")}</ul></dd></div>
       </dl>
 

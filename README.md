@@ -31,7 +31,8 @@ The site remembers the last view you used.
 All content is in **`js/data.js`**:
 
 - `PROFILE`: profile text, experience, education, skills, languages and contact links (taken from the CV).
-- `PROJECTS`: one entry per project. `weight` sets the bubble size, `featured: true` adds the project to "Selected work", and `cover` is an image in `assets/projects/`. A project with no `cover` gets a generated purple illustration chosen by `motif` (see `js/covers.js`).
+- `PROJECTS`: one entry per project. `weight` sets the bubble size, and `cover` is an image in `assets/projects/`. A project with no `cover` gets a generated purple illustration chosen by `motif` (see `js/covers.js`).
+- `FEATURED`: the slugs shown in "Selected work", in display order.
 - `FOLDERS`: the groups used in the work index.
 
 ## Files
