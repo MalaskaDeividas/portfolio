@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Deividas Malaska · Portfolio</title>
+  <meta name="description" content="Deividas Malaska: AI-focused computer engineering student, CTO at Auravid. Machine learning, LLM applications, full-stack, optimization and graphics projects." />
+  <meta name="theme-color" content="#07050c" />
+  <meta property="og:title" content="Deividas Malaska · Portfolio" />
+  <meta property="og:description" content="AI, full-stack, optimization and graphics projects." />
+  <meta property="og:image" content="assets/projects/black-hole.webp" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='g' cx='35%25' cy='30%25'%3E%3Cstop offset='0' stop-color='%23e9d5ff'/%3E%3Cstop offset='.45' stop-color='%23a78bfa'/%3E%3Cstop offset='1' stop-color='%234c1d95'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='30' fill='url(%23g)'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-view="formal">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- ===================== Top bar (shared by both views) ===================== -->
+  <header class="topbar" id="topbar">
+    <a class="brand" href="#/" data-nav="formal" aria-label="Home">
+      <span class="brand-orb" aria-hidden="true"></span>
+      <span class="brand-name">Deividas Malaska</span>
+      <span class="brand-sub">Portfolio ©<span id="year"></span></span>
+    </a>
+
+    <nav class="nav" aria-label="Sections">
+      <a href="#/" data-scroll="work">Work</a>
+      <a href="#/" data-scroll="about">About</a>
+      <a href="#/" data-scroll="experience">Experience</a>
+      <a href="#/" data-scroll="contact">Contact</a>
+    </nav>
+
+    <div class="topbar-right">
+      <div class="switch" role="tablist" aria-label="View style">
+        <span class="switch-thumb" aria-hidden="true"></span>
+        <a role="tab" href="#/" id="tab-formal" aria-selected="true">Formal</a>
+        <a role="tab" href="#/fun" id="tab-fun" aria-selected="false">Fun</a>
+      </div>
+      <span class="clock" id="clock" title="Local time in Jönköping">JKPG --:--</span>
+    </div>
+  </header>
+
+  <!-- ===================== Formal view ===================== -->
+  <main id="main" class="formal" aria-label="Portfolio">
+    <!-- Hero -->
+    <section class="hero" id="top">
+      <div class="hero-grid">
+        <div class="hero-text">
+          <dl class="kv reveal">
+            <div><dt>Status</dt><dd><span class="dot-live"></span>Open to opportunities</dd></div>
+            <div><dt>Location</dt><dd>Jönköping, Sweden</dd></div>
+            <div><dt>Focus</dt><dd>AI · Machine learning · Full-stack · Optimization</dd></div>
+            <div><dt>Now</dt><dd>CTO at Auravid · M.Sc. AI, graduating July 2027</dd></div>
+          </dl>
+
+          <h1 class="hero-title reveal">
+            <span class="line">Deividas</span>
+            <span class="line">Malaska<span class="accent">.</span></span>
+          </h1>
+          <p class="hero-lede reveal">
+            Computer engineer building <em>intelligent things</em>, from GPU light simulations to LLM platforms and the web products around them.
+          </p>
+          <div class="hero-actions reveal">
+            <a class="btn btn-primary" href="#/" data-scroll="work">View work <span aria-hidden="true">↓</span></a>
+            <a class="btn btn-ghost" href="#/fun">Play with the bubbles <span class="mini-orb" aria-hidden="true"></span></a>
+          </div>
+        </div>
+
+        <figure class="window portrait reveal">
+          <div class="window-bar">
+            <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="window-title">portrait.jpg</span>
+            <span class="window-meta">600 × 600</span>
+          </div>
+          <div class="portrait-img">
+            <img src="assets/photo.webp" alt="Portrait of Deividas Malaska" width="600" height="600" />
+          </div>
+          <figcaption class="window-foot">
+            <span>Deividas Malaska</span><span>Jönköping, SE</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track" id="marquee"></div>
+      </div>
+    </section>
+
+    <!-- Featured -->
+    <section class="section" id="featured">
+      <header class="section-head">
+        <span class="section-index">01</span>
+        <h2 class="section-title">Selected work</h2>
+        <span class="section-note">With real screenshots &amp; results</span>
+      </header>
+      <div class="featured" id="featured-grid"></div>
+    </section>
+
+    <!-- Work index -->
+    <section class="section" id="work">
+      <header class="section-head">
+        <span class="section-index">02</span>
+        <h2 class="section-title">Index <span class="muted-serif">of all work</span></h2>
+        <span class="section-note" id="work-count"></span>
+      </header>
+      <div class="filters" id="filters" role="toolbar" aria-label="Filter projects"></div>
+      <div class="index" id="index" role="table" aria-label="All projects">
+        <div class="index-head" role="row">
+          <span role="columnheader">№</span>
+          <span role="columnheader">Name</span>
+          <span role="columnheader" class="col-desc">Description</span>
+          <span role="columnheader" class="col-stack">Stack</span>
+          <span role="columnheader" class="col-year">Year</span>
+        </div>
+        <div id="index-body"></div>
+      </div>
+      <div class="hover-preview" id="hover-preview" aria-hidden="true"></div>
+    </section>
+
+    <!-- About -->
+    <section class="section" id="about">
+      <header class="section-head">
+        <span class="section-index">03</span>
+        <h2 class="section-title">About</h2>
+        <span class="section-note">From the CV</span>
+      </header>
+      <div class="about">
+        <p class="about-lede" id="about-lede"></p>
+        <div class="about-side">
+          <dl class="kv kv-stack" id="about-kv"></dl>
+          <a class="btn btn-ghost" id="cv-link" href="Deividas_Malaska_CV.pdf" download>Download CV <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+      <div class="stats" id="stats"></div>
+    </section>
+
+    <!-- Experience -->
+    <section class="section" id="experience">
+      <header class="section-head">
+        <span class="section-index">04</span>
+        <h2 class="section-title">Experience</h2>
+        <span class="section-note">2015 – today</span>
+      </header>
+      <ol class="timeline" id="timeline"></ol>
+
+      <div class="duo">
+        <article class="panel">
+          <span class="panel-label">Education</span>
+          <h3 id="edu-degree"></h3>
+          <p class="panel-sub" id="edu-school"></p>
+          <p id="edu-text"></p>
+          <span class="tag" id="edu-period"></span>
+        </article>
+        <article class="panel">
+          <span class="panel-label">Research</span>
+          <h3 class="serif" id="research-title"></h3>
+          <p id="research-text"></p>
+          <span class="panel-label panel-label-2">Leadership</span>
+          <ul class="plain" id="leadership"></ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section class="section" id="skills">
+      <header class="section-head">
+        <span class="section-index">05</span>
+        <h2 class="section-title">Skills <span class="muted-serif">&amp; languages</span></h2>
+        <span class="section-note">Toolbox</span>
+      </header>
+      <div class="skills" id="skills-grid"></div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section contact" id="contact">
+      <header class="section-head">
+        <span class="section-index">06</span>
+        <h2 class="section-title">Contact</h2>
+        <span class="section-note">Say hello</span>
+      </header>
+      <a class="contact-big" id="contact-mail" href="mailto:malaska.q@gmail.com">
+        <span>Let's build</span>
+        <span><em>something</em> together<span class="accent">→</span></span>
+      </a>
+      <div class="contact-links" id="contact-links"></div>
+    </section>
+
+    <footer class="footer">
+      <span>© <span class="year"></span> Deividas Malaska</span>
+      <span>Plain HTML, CSS &amp; JavaScript · Jönköping</span>
+      <a href="#/fun">Switch to fun view <span class="mini-orb" aria-hidden="true"></span></a>
+    </footer>
+  </main>
+
+  <!-- ===================== Fun view ===================== -->
+  <section class="fun" id="fun" aria-label="Projects as bubbles" hidden>
+    <div class="fun-bg" aria-hidden="true">
+      <span class="fun-word">Deividas</span>
+    </div>
+    <div class="arena" id="arena"></div>
+    <div class="fun-card">
+      <img src="assets/photo.webp" alt="" width="48" height="48" />
+      <div>
+        <strong>Deividas Malaska</strong>
+        <span>AI · Full-stack · Optimization</span>
+      </div>
+    </div>
+    <p class="fun-hint"><span class="mini-orb" aria-hidden="true"></span> Drag &amp; throw the bubbles · click one to open it</p>
+  </section>
+
+  <!-- ===================== Project page (shared) ===================== -->
+  <article class="project" id="project" aria-label="Project" hidden tabindex="-1">
+    <div class="project-bar">
+      <a class="back" id="project-back" href="#/"><span aria-hidden="true">←</span> Back</a>
+      <span class="crumb" id="project-crumb"></span>
+      <span class="counter" id="project-counter"></span>
+    </div>
+    <div class="project-inner" id="project-inner"></div>
+  </article>
+
+  <script src="js/data.js"></script>
+  <script src="js/covers.js"></script>
+  <script src="js/bubbles.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
