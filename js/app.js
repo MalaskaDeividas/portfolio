@@ -128,7 +128,6 @@
       </div>`;
 
     // contact
-    $("#contact-mail").href = `mailto:${P.email}`;
     $("#contact-links").innerHTML = [
       ["Email", P.email, `mailto:${P.email}`],
       ["Phone", P.phone, `tel:${P.phone.replace(/\s/g, "")}`],
