@@ -2,7 +2,7 @@
 https://malaskadeividas.github.io/portfolio/
 A static portfolio site with two views:
 
-- **Formal**: an editorial, OS-inspired layout with a hero, selected work, a filterable index of all projects, about, experience, skills and contact.
+- **Formal**: a compact page with a short intro and links (GitHub, CV, LinkedIn, email), a grid with a picture for every project, experience, education, skills and contact.
 - **Fun**: every project is a purple bubble that floats, bounces off the walls and other bubbles, and can be dragged and thrown. Clicking a bubble opens the same project page as the formal view.
 
 It's plain HTML, CSS and JavaScript. There's no build step and nothing to install.
@@ -32,8 +32,8 @@ All content is in **`js/data.js`**:
 
 - `PROFILE`: profile text, experience, education, skills, languages and contact links (taken from the CV).
 - `PROJECTS`: one entry per project. `weight` sets the bubble size, and `cover` is an image in `assets/projects/`. A project with no `cover` gets a generated purple illustration chosen by `motif` (see `js/covers.js`).
-- `FEATURED`: the slugs shown in "Selected work", in display order.
-- `FOLDERS`: the groups used in the work index.
+- `TILE_ORDER`: the order of the project pictures on the formal view. Set `tile: "big"` or `tile: "wide"` on a project for a larger picture.
+- `FOLDERS`: the groups used by the project filter.
 
 ## Files
 

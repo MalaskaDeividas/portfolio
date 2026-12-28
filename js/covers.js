@@ -156,7 +156,7 @@
         s += `<rect x="${100 + i * 10}" y="${f(250 - h / 2)}" width="6" height="${f(h)}" rx="3" fill="${ad ? "#3b2a55" : P[i % 3]}"/>`;
       }
       s += `<rect x="318" y="90" width="144" height="320" rx="16" fill="none" stroke="#e9d5ff" stroke-dasharray="6 8" stroke-width="2"/>`;
-      s += `<text x="390" y="440" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="18" letter-spacing="4" fill="#c4b5fd">SKIP</text>`;
+      s += `<text x="390" y="440" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="18" letter-spacing="4" fill="#c4b5fd">SKIP</text>`;
       return s;
     },
     bolt(r) {
@@ -175,7 +175,7 @@
         s += `<rect x="${x}" y="${y}" width="130" height="95" rx="14" fill="${booked ? "#8b5cf6" : "#1a1029"}" fill-opacity="${booked ? 0.75 : 1}" stroke="#a78bfa" stroke-opacity=".45"/>`;
         s += `<rect x="${x + 18}" y="${y + 18}" width="${f(40 + r() * 50)}" height="10" rx="5" fill="#e9d5ff" fill-opacity=".7"/>`;
       }
-      s += `<text x="680" y="460" text-anchor="end" font-family="Instrument Serif, serif" font-style="italic" font-size="56" fill="#e9d5ff" fill-opacity=".85">404</text>`;
+      s += `<text x="680" y="460" text-anchor="end" font-family="Amatic SC, sans-serif" font-weight="700" font-size="56" fill="#e9d5ff" fill-opacity=".85">404</text>`;
       return s;
     },
     chip: null, collage: null, terrain: null, bars: null,

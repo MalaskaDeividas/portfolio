@@ -39,24 +39,6 @@
     const row = words.map((w) => `<span>${w}</span><span class="mini-orb" aria-hidden="true"></span>`).join("");
     $("#marquee").innerHTML = row + row;
 
-    // featured
-    const featured = (window.FEATURED || []).map((slug) => PROJECTS.find((p) => p.slug === slug)).filter(Boolean);
-    $("#featured-grid").innerHTML = featured
-      .map(
-        (p, i) => `
-      <a class="feature reveal" href="#/work/${p.slug}" style="--d:${i * 70}ms">
-        <div class="feature-media">${cover(p, { cls: "feature-img" })}</div>
-        <div class="feature-meta">
-          <span class="feature-num">${pad(numberOf(p))}</span>
-          <h3 class="feature-title">${esc(p.title)}<span class="ext">.${p.ext}</span></h3>
-          <span class="feature-year">${esc(p.year)}</span>
-        </div>
-        <p class="feature-desc">${esc(p.summary)}</p>
-        <span class="feature-cta">Open project <span aria-hidden="true">→</span></span>
-      </a>`
-      )
-      .join("");
-
     // filters
     const counts = Object.fromEntries(FOLDERS.map((f) => [f.id, PROJECTS.filter((p) => p.folder === f.id).length]));
     $("#filters").innerHTML =
@@ -66,131 +48,87 @@
       const btn = e.target.closest(".chip");
       if (!btn) return;
       document.querySelectorAll("#filters .chip").forEach((c) => { c.classList.toggle("is-on", c === btn); c.setAttribute("aria-pressed", c === btn); });
-      renderIndex(btn.dataset.f);
+      renderTiles(btn.dataset.f);
     });
-    renderIndex("all");
-    $("#work-count").textContent = `${PROJECTS.length} projects · ${PROJECTS.filter((p) => p.source === "github").length} on GitHub`;
+    renderTiles("all");
 
-    // about
-    $("#about-lede").innerHTML = esc(P.profile).replace("CTO at Auravid", "<em>CTO at Auravid</em>");
-    $("#about-kv").innerHTML = [
-      ["Studying", "M.Sc. Computer Engineering, AI"],
-      ["Graduating", P.graduating],
-      ["Based in", P.location],
-      ["Languages", P.languages.map((l) => l.name).join(", ")],
-    ].map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("");
-
-    const stats = [
-      [PROJECTS.length, "projects in this portfolio"],
-      ["4", "ongoing research"],
-      ["9", "programming languages"],
-      ["5", "spoken languages"],
-    ];
-    $("#stats").innerHTML = stats.map(([n, l], i) => `<div class="stat reveal" style="--d:${i * 60}ms"><span class="stat-n">${n}</span><span class="stat-l">${l}</span></div>`).join("");
-
-    // experience
-    $("#timeline").innerHTML = P.experience
-      .map(
-        (x, i) => `
-      <li class="tl reveal" style="--d:${i * 50}ms">
-        <span class="tl-period">${esc(x.period)}</span>
-        <div class="tl-main">
-          <h3>${esc(x.role)}</h3>
-          <span class="tl-org">${x.link ? `<a href="${x.link}" target="_blank" rel="noopener">${esc(x.org)} ↗</a>` : esc(x.org)}</span>
-        </div>
-        <p class="tl-text">${esc(x.text)}</p>
-      </li>`
-      )
+    // intro
+    $("#intro-lede").textContent = P.profile;
+    $("#intro-meta").innerHTML = ['<span class="dot-live"></span>Open to opportunities', esc(P.location), `M.Sc. in AI, graduating ${esc(P.graduating)}`]
+      .map((t) => `<span>${t}</span>`)
       .join("");
+    $("#intro-links").innerHTML = ["github", "cv", "linkedin", "email"].map((k) => contactLink(k)).join("");
+    $("#contact-links").innerHTML = ["email", "phone", "linkedin", "github", "cv"].map((k) => contactLink(k, true)).join("");
 
-    $("#edu-degree").textContent = P.education.degree;
-    $("#edu-school").textContent = `${P.education.school} · ${P.education.spec}`;
-    $("#edu-text").textContent = P.education.text;
-    $("#edu-period").textContent = P.education.period;
-    $("#research-title").textContent = `“${P.research.title}”`;
-    $("#research-text").textContent = P.research.text;
-    $("#leadership").innerHTML = P.leadership.map((l) => `<li>${esc(l)}</li>`).join("");
-
-    // skills
-    $("#skills-grid").innerHTML =
-      P.skills
-        .map(
-          (s, i) => `
-      <div class="skill reveal" style="--d:${i * 50}ms">
-        <span class="panel-label">${esc(s.group)}</span>
-        <ul class="pills">${s.items.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
-      </div>`
-        )
-        .join("") +
-      `<div class="skill reveal" style="--d:${P.skills.length * 50}ms">
-        <span class="panel-label">Spoken languages</span>
-        <ul class="langs">${P.languages.map((l) => `<li><span>${l.name}</span><span class="lvl lvl-${l.level.toLowerCase()}">${l.level}</span></li>`).join("")}</ul>
-      </div>`;
-
-    // contact
-    $("#contact-links").innerHTML = [
-      ["Email", P.email, `mailto:${P.email}`],
-      ["Phone", P.phone, `tel:${P.phone.replace(/\s/g, "")}`],
-      ["LinkedIn", "deividas-malaska", P.linkedin],
-      ["GitHub", "MalaskaDeividas", P.github],
-      ["CV", "Download PDF", P.cv],
-    ]
-      .map(([k, v, h]) => `<a class="clink" href="${h}" ${h.startsWith("http") ? 'target="_blank" rel="noopener"' : ""} ${k === "CV" ? "download" : ""}><span class="clink-k">${k}</span><span class="clink-v">${esc(v)}</span><span class="clink-a" aria-hidden="true">↗</span></a>`)
-      .join("");
-
-    bindHoverPreview();
-  }
-
-  function renderIndex(filter) {
-    const folders = filter === "all" ? FOLDERS : FOLDERS.filter((f) => f.id === filter);
-    $("#index-body").innerHTML = folders
-      .map((f) => {
-        const list = ORDERED.filter((p) => p.folder === f.id);
-        return `
-        <div class="index-folder" role="rowgroup">
-          <div class="folder-row" role="row"><span class="folder-name">${esc(f.name)}</span><span class="folder-count">${pad(list.length)}</span></div>
-          ${list
-            .map(
-              (p) => `
-            <a class="row" role="row" href="#/work/${p.slug}" data-slug="${p.slug}">
-              <span class="row-num" role="cell">${pad(numberOf(p))}</span>
-              <span class="row-name" role="cell">${esc(p.title)}<span class="ext">.${p.ext}</span>${p.source === "cv" ? '<span class="badge" title="From the CV, code not public">CV</span>' : ""}</span>
-              <span class="row-desc col-desc" role="cell">${esc(p.summary)}</span>
-              <span class="row-stack col-stack" role="cell">${esc(p.stack.slice(0, 3).join(" · "))}</span>
-              <span class="row-year col-year" role="cell">${esc(p.year)}</span>
-            </a>`
-            )
-            .join("")}
-        </div>`;
+    // experience, education, research
+    $("#experience-list").innerHTML = P.experience
+      .map((x) => {
+        const org = x.link ? `<a href="${x.link}" target="_blank" rel="noopener">${esc(x.org)}</a>` : esc(x.org);
+        return `<li><span class="when">${esc(x.period)}</span><div><strong>${esc(x.role)}</strong>, ${org}<br />${esc(x.text)}</div></li>`;
       })
       .join("");
+    $("#education-list").innerHTML = `<li><div><strong>${esc(P.education.degree)}</strong><br />${esc(P.education.school)}<br />${esc(P.education.spec)}<br /><span class="when">${esc(P.education.period)}</span></div></li>`;
+    $("#research-list").innerHTML =
+      `<li><div>${esc(P.research.text)}<br /><em>${esc(P.research.title)}</em></div></li>` +
+      P.leadership.map((l) => `<li><div>${esc(l)}</div></li>`).join("");
+
+    // skills
+    $("#skills-list").innerHTML = [
+      ...P.skills.map((s) => [s.group, s.items.join(", ")]),
+      ["Spoken languages", P.languages.map((l) => `${l.name} (${l.level.toLowerCase()})`).join(", ")],
+    ]
+      .map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`)
+      .join("");
   }
 
-  // a floating thumbnail that follows the cursor over the index rows
-  function bindHoverPreview() {
-    const box = $("#hover-preview");
-    const body = $("#index-body");
-    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-    let current = null, tx = 0, ty = 0, x = 0, y = 0, raf = 0;
-    const loop = () => {
-      x += (tx - x) * 0.18; y += (ty - y) * 0.18;
-      box.style.transform = `translate3d(${x}px, ${y}px, 0)`;
-      raf = Math.abs(tx - x) + Math.abs(ty - y) > 0.5 ? requestAnimationFrame(loop) : 0;
-    };
-    body.addEventListener("mousemove", (e) => {
-      const row = e.target.closest(".row");
-      if (!row) { box.classList.remove("is-on"); current = null; return; }
-      if (row.dataset.slug !== current) {
-        current = row.dataset.slug;
-        const p = PROJECTS.find((q) => q.slug === current);
-        box.innerHTML = cover(p, { still: true });
-      }
-      box.classList.add("is-on");
-      tx = e.clientX + 24; ty = e.clientY - 90;
-      if (tx + 300 > window.innerWidth) tx = e.clientX - 324;
-      if (!raf) raf = requestAnimationFrame(loop);
-    });
-    body.addEventListener("mouseleave", () => { box.classList.remove("is-on"); current = null; });
+  // icon paths, 24 × 24
+  const ICONS = {
+    github: '<path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/>',
+    linkedin: '<path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05a3.74 3.74 0 0 1 3.37-1.85c3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/>',
+    email: '<path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M3 5.5h18v13H3zM3 6l9 7 9-7"/>',
+    phone: '<path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M5 3h4l2 5-2.5 1.8a12 12 0 0 0 5.7 5.7L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/>',
+    cv: '<path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M6 2.5h8l4.5 4.5v14.5H6zM14 2.5V7h4.5M9 12h6.5M9 15h6.5M9 18h4"/>',
+  };
+
+  // `full` shows the address or handle instead of just the name of the service
+  function contactLink(kind, full = false) {
+    const [label, value, href] = {
+      github: ["GitHub", P.github.split("/").pop(), P.github],
+      linkedin: ["LinkedIn", "deividas-malaska", P.linkedin],
+      email: ["Email", P.email, `mailto:${P.email}`],
+      phone: ["Phone", P.phone, `tel:${P.phone.replace(/\s/g, "")}`],
+      cv: ["CV", "CV (PDF)", P.cv],
+    }[kind];
+    const newTab = /^(mailto|tel):/.test(href) ? "" : 'target="_blank" rel="noopener"';
+    return `<a class="link" href="${href}" ${newTab}><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[kind]}</svg>${esc(full ? value : label)}</a>`;
+  }
+
+  // Every project as a picture. Sizes (`tile` in data.js) only apply when all
+  // projects are shown: together they fill the grid without gaps.
+  function renderTiles(filter) {
+    const order = window.TILE_ORDER || [];
+    const rank = (p) => (order.includes(p.slug) ? order.indexOf(p.slug) : order.length);
+    const list = PROJECTS.filter((p) => filter === "all" || p.folder === filter).sort((a, b) => rank(a) - rank(b));
+    $("#bento").innerHTML = list
+      .map((p) => {
+        const size = filter === "all" && p.tile ? p.tile : "";
+        const ext = p.links[0];
+        return `
+      <article class="tile ${size && `tile-${size}`}">
+        ${cover(p, { still: size !== "big", cls: "tile-media" })}
+        <h3 class="tile-front">${esc(p.title)}</h3>
+        <a class="tile-link" href="#/work/${p.slug}" aria-label="${esc(p.title)}"></a>
+        <div class="tile-hover">
+          <strong>${esc(p.title)}</strong>
+          <p>${esc(p.summary)}</p>
+          <div class="tile-actions">
+            <span class="tile-btn tile-btn-accent" aria-hidden="true">Read more</span>
+            ${ext ? `<a class="tile-btn" href="${ext.url}" target="_blank" rel="noopener" aria-label="${esc(`${p.title}: ${ext.label}`)}">${ext.url.includes("github.com") ? "Code" : "Website"} ↗</a>` : ""}
+          </div>
+        </div>
+      </article>`;
+      })
+      .join("");
   }
 
   /* ------------------------------------------------------------------ */
@@ -329,15 +267,6 @@
     setInterval(tick, 15000);
   }
 
-  function reveals() {
-    if (!("IntersectionObserver" in window)) { document.querySelectorAll(".reveal").forEach((n) => n.classList.add("is-in")); return; }
-    const io = new IntersectionObserver(
-      (entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } }),
-      { rootMargin: "0px 0px -8% 0px", threshold: 0.08 }
-    );
-    document.querySelectorAll(".reveal").forEach((n) => io.observe(n));
-  }
-
   function scrollLinks() {
     document.addEventListener("click", (e) => {
       const a = e.target.closest("[data-scroll]");
@@ -371,5 +300,4 @@
   }
   window.addEventListener("hashchange", route);
   route();
-  reveals();
 })();

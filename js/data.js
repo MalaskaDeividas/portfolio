@@ -107,6 +107,7 @@ const GH = "https://github.com/MalaskaDeividas/";
 window.PROJECTS = [
   {
     slug: "black-hole",
+    tile: "big",
     title: "Black Hole",
     ext: "sim",
     folder: "graphics",
@@ -277,6 +278,7 @@ window.PROJECTS = [
   },
   {
     slug: "job-shop-scheduling",
+    tile: "wide",
     title: "Job-Shop Scheduling",
     ext: "opt",
     folder: "optimization",
@@ -537,6 +539,7 @@ window.PROJECTS = [
   },
   {
     slug: "reinforcement-learning",
+    tile: "big",
     title: "Reinforcement Learning",
     ext: "rl",
     folder: "ai",
@@ -653,6 +656,7 @@ window.PROJECTS = [
   },
   {
     slug: "electrosave",
+    tile: "big",
     title: "Electrosave",
     ext: "ai",
     folder: "ai",
@@ -686,14 +690,29 @@ window.PROJECTS = [
   },
 ];
 
-/* "Selected work" on the formal view: these projects, in this order */
-window.FEATURED = [
+/* Order of the project pictures on the formal view (projects left out come last).
+   Big and wide pictures are set with `tile: "big" | "wide"` on the project. */
+window.TILE_ORDER = [
   "black-hole",
   "auravid",
-  "electrosave",
-  "reinforcement-learning",
   "ad-skipping-radio",
   "ppo-stock-trader",
   "mud-and-mortar",
   "ejentreprenad",
+  "crop-top-wardrobe",
+  "electrosave",
+  "jaine",
+  "duck-rabbit",
+  "job-shop-scheduling",
+  "demand-forecasting",
+  "hotel-404",
+  "reinforcement-learning",
+  "stock-analysis",
+  "genetic-algorithms-research",
+  "multi-objective-ea",
+  "data-science-assignments",
+  "minizinc-models",
+  "stm32-labs",
+  "coding-problems",
+  "email-classifier",
 ];
